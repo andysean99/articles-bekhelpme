@@ -17,6 +17,7 @@ export type DigestMeta = PostMeta & {
 };
 
 export const digests: DigestMeta[] = [
+  { title: "AI 幫你讀完了，眉角卻不見了", date: "2026-12-17", slug: "the-line-ai-skips", excerpt: "AI 的摘要寫得越好，你越不會回頭去對。我們拿同一支影片實際跑了一遍：普通摘要記下 49 條，逐句讀記下 531 條；它漏了哪些話、會讀東西的人怎麼讀才不漏、多花了多少。", lang: "zh-Hant" },
   { title: "記憶很便宜，判斷很貴", date: "2026-08-30", slug: "company-brain", excerpt: "當全世界都在給 AI 裝記憶，誰在給公司裝判斷？企業 AI 記憶層正在成為新的基礎類別，資本正瘋狂湧入。這篇從柏林發表會倒數四天的一個早上講起，帶你看懂這個類別的地圖、它共同的盲點，以及資訊層之後正在成形的判斷層。", lang: "zh-Hant" },
   { title: "Memory Is Cheap. Judgment Is Expensive.", date: "2026-08-30", slug: "company-brain-en", excerpt: "While the world races to give AI a memory, who's giving the company judgment? Enterprise AI memory is congealing into a new infrastructure category, and capital is pouring in.", lang: "en", translationOf: "company-brain" },
   { title: "Speicher ist billig. Urteilskraft ist teuer.", date: "2026-08-30", slug: "company-brain-de", excerpt: "Während die ganze Welt der KI ein Gedächtnis einbaut – wer baut den Unternehmen ein Urteilsvermögen ein? Die Enterprise-KI-Gedächtnisschicht wird gerade zur neuen Basiskategorie.", lang: "de", translationOf: "company-brain" },

@@ -4,6 +4,8 @@
 > 版式參考 Stratechery，文字優先、單欄閱讀。語言：zh-TW。
 
 ## 文章
+- AI 幫你讀完了，眉角卻不見了: https://articles.bekhelpme.com/the-line-ai-skips
+  AI 摘要會漏掉講者順口講的做法與「以前怎樣、現在怎樣」（眉角），而且 AI 自我檢查抓不到「漏掉一部分」。做法：借讀論文、訪談研究、醫學系統性回顧與 AI 研究共通的六條原則，逐句讀、每條附原話、讓程式而非 AI 對帳。同一支 Karpathy 影片實測：普通摘要 49 條，逐句讀 531 條（207 條講者自述做法），用量約 2.6 倍；每段 15 分鐘最省。對象：已在用 AI 讀影片、會議紀錄、合約的老闆與知識工作者。
 - 記憶很便宜，判斷很貴: https://articles.bekhelpme.com/company-brain
   當全世界都在給 AI 裝記憶，誰在給公司裝判斷？企業 AI 記憶層（organization brain／company brain／enterprise context layer）成為新基礎類別的地圖、共同盲點，與資訊層之上的判斷層（Judgment Layer）。
   English: https://articles.bekhelpme.com/company-brain-en
