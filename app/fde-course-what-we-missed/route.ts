@@ -410,8 +410,8 @@ blockquote.pull cite{display:block; margin-top:14px; font-size:13px; font-style:
   <h2>這次讀不到的，和接下來要做的</h2>
   <p>有幾件事要老實講。最講交屋的兩門會員課，我們只讀到介紹頁，第伍章大部分來自 Anthropic 派駐團隊公開的長文，不是課程本身。網路上別人寫的十篇摘要，我們只當線索。183 個主題的對照只跑了一輪，每一條「漏了」都記下搜過哪些關鍵字，但換一個人來判，邊界上的幾條可能不一樣。課程裡還提到某種擋規則的寫法有漏洞，我們自己的規則正好用那一種，親手測過之前，我們不照改，也不在這裡當成事實寫 <span class="unverified">未查證</span>。</p>
   <p>接下來，我們會把第伍章那七件事，寫成工作手冊的新一章「客戶導入」，從挑對要做的事，一路寫到第六十天回頭看。</p>
-  <p>這篇提到的 183 個主題，每一個的判斷、課程怎麼說、重要程度，還有交屋步驟的完整清單，我們整理成了一份對照表。索取功能還在做，開放之後，在這裡留言說一聲「我要」，檔案就會寄到你的信箱。</p>
-  <div class="comment-box" role="note" data-engage-slug="fde-course-what-we-missed">留言與索取功能準備中。</div>
+  <p>這篇提到的 183 個主題，每一個的判斷、課程怎麼說、重要程度，還有交屋步驟的完整清單，我們整理成了一份對照表。在下面留言說一聲「我要」，檔案就會寄到你的信箱。</p>
+  <div class="comment-box" role="note" data-engage-slug="fde-course-what-we-missed">留言板載入中…</div>
   <script src="/engage/widget.js" defer></script>
 </section>
 

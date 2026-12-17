@@ -9,8 +9,8 @@
 export type EngageMode = "preview" | "live";
 
 export const ENGAGE_PAGES: Record<string, { mode: EngageMode; title: string }> = {
-  "the-line-ai-skips": { mode: "preview", title: "AI 幫你讀完了，眉角卻不見了" },
-  "fde-course-what-we-missed": { mode: "preview", title: "AI 樣品屋幾天就蓋好，交屋才是難的" },
+  "the-line-ai-skips": { mode: "live", title: "AI 幫你讀完了，眉角卻不見了" },
+  "fde-course-what-we-missed": { mode: "live", title: "AI 樣品屋幾天就蓋好，交屋才是難的" },
   "why-ai-cheaper-the-gap-widens": { mode: "preview", title: "測試頁" },
 };
 
