@@ -494,7 +494,8 @@ table.viz-data th:first-child,table.viz-data td:first-child{text-align:left}
   <h3>想要整套工具</h3>
   <p>這篇講的方法，從十一種句型的完整清單、給 AI 的整段指示，到對帳用的檢查工具，我們包成了一份可以直接裝進 Claude 用的檔案。</p>
   <p>索取的功能還在做。開放之後，在這裡留言說一聲「我要」，檔案就會寄到你的信箱。</p>
-  <div class="comment-box" role="note">留言與索取功能準備中。</div>
+  <div class="comment-box" role="note" data-engage-slug="the-line-ai-skips">留言與索取功能準備中。</div>
+  <script src="/engage/widget.js" defer></script>
 </section>
 
 

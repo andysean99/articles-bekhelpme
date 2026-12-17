@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Masthead from "@/components/Masthead";
 import SiteFooter from "@/components/SiteFooter";
+import EngageBox from "@/components/EngageBox";
 import { getAllSlugs, getPostBySlug, formatDate } from "@/lib/posts";
 import { site, authorPerson } from "@/lib/site";
 import { safeJsonLd } from "@/lib/jsonld";
@@ -86,6 +87,7 @@ export default async function ArticlePage({
               {post.content}
             </ReactMarkdown>
           </div>
+          <EngageBox slug={post.slug} />
         </article>
         <hr className="rule-soft my-10" />
         <Link
