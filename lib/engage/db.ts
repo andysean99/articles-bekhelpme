@@ -2,12 +2,21 @@ import postgres from "postgres";
 
 // 連線字串：Vercel → Storage 接上 Supabase 或 Neon 時會自動注入其中一個。
 function dbUrl(): string | undefined {
-  return (
+  const raw =
     process.env.ENGAGE_DATABASE_URL ||
     process.env.POSTGRES_URL ||
     process.env.DATABASE_URL ||
-    process.env.SUPABASE_POSTGRES_URL
-  );
+    process.env.SUPABASE_POSTGRES_URL;
+  if (!raw) return undefined;
+  // Vercel 注入的網址會帶 ?sslmode=require&supa=base-pooler.x 之類的參數；
+  // postgres 套件會把不認得的參數當成伺服器設定送出而連不上，所以全部拿掉，SSL 由下面自己設。
+  try {
+    const u = new URL(raw);
+    u.search = "";
+    return u.toString();
+  } catch {
+    return raw;
+  }
 }
 
 type Sql = ReturnType<typeof postgres>;
