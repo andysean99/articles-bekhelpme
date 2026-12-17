@@ -32,7 +32,7 @@ export const ENGAGE = {
   powBits: 16,
   powTtlMs: 10 * 60 * 1000,
   from: "Bek <bek@bekhelpme.com>",
-  replyTo: "bek8278728@gmail.com",
+  replyTo: "bek8278278@gmail.com",
   consentVersion: "2026-12-17",
   consentText:
     "Email 不公開、不給任何人，只用來寄確認碼和你索取的檔案。勾選電子報的話，也會收到 Bek 之後整理的資料。",

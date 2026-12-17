@@ -8,7 +8,7 @@ export const site = {
   authorAliases: ["蔡奇峯", "Andy Tsai", "Bek"],
   url: "https://articles.bekhelpme.com",
   locale: "zh-TW",
-  email: "bek8278728@gmail.com",
+  email: "bek8278278@gmail.com",
   phone: "0908 278 094",
   // sibling sites in the Bek brand
   links: {

@@ -63,7 +63,7 @@ DNS（GoDaddy）：加一筆 CNAME `articles` → Vercel 給的目標（形如 `
 - 第一篇〈為什麼 AI 越便宜，差距越大〉已放入並正確渲染 ✅
 - GA4 `G-NLVESXBBMR`（`next/script`、`afterInteractive`）✅
 - AI 層：語意化 `<article>` ＋ JSON-LD（首頁 `Blog`／`WebSite`、文章頁 `Article`）＋ OG／canonical ＋ `sitemap.xml`／`robots.txt`／`public/llms.txt` ✅
-- 與 www / 4days 互連；footer 聯絡 `bek8278728@gmail.com` / `0908 278 094` ✅
+- 與 www / 4days 互連；footer 聯絡 `bek8278278@gmail.com` / `0908 278 094` ✅
 
 ## 改站名／聯絡資訊
 
