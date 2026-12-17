@@ -1,7 +1,7 @@
 import { ENGAGE, ENGAGE_PAGES } from "@/lib/engage/config";
 import { ready } from "@/lib/engage/db";
 import { currentReader, json, pageOpenFor } from "@/lib/engage/http";
-import { fileInfo, guard } from "@/lib/engage/service";
+import { fileInfo, guard, hideSig } from "@/lib/engage/service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,12 +23,18 @@ export async function GET(req: Request) {
       hasFile: Boolean(await fileInfo(slug)),
       consentText: ENGAGE.consentText,
       reader: reader ? { nickname: reader.nickname, admin: reader.admin } : null,
-      comments: rows.map((r) => ({
-        id: Number(r.id),
-        nickname: r.nickname,
-        body: r.body,
-        at: (r.created_at as Date).toISOString(),
-      })),
+      // 管理員看得到每則留言旁的「隱藏」，連到跟通知信同一個確認頁（通知信沒寄到時也能隱藏）。
+      comments: await Promise.all(
+        rows.map(async (r) => ({
+          id: Number(r.id),
+          nickname: r.nickname,
+          body: r.body,
+          at: (r.created_at as Date).toISOString(),
+          ...(reader?.admin
+            ? { hideUrl: `/api/engage/hide?c=${Number(r.id)}&s=${encodeURIComponent(await hideSig(Number(r.id)))}` }
+            : {}),
+        })),
+      ),
     });
   });
 }

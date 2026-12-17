@@ -156,6 +156,10 @@
       var meta = el("div", { "class": "eg-meta" });
       meta.appendChild(el("b", null, c.nickname));
       meta.appendChild(document.createTextNode(fmt(c.at)));
+      if (c.hideUrl && /^\/api\/engage\/hide\?/.test(c.hideUrl)) {
+        meta.appendChild(document.createTextNode(" · "));
+        meta.appendChild(el("a", { href: c.hideUrl, target: "_blank", rel: "noopener" }, "隱藏"));
+      }
       li.appendChild(meta);
       li.appendChild(el("div", { "class": "eg-body" }, c.body));
       if (top && list.firstChild) list.insertBefore(li, list.firstChild); else list.appendChild(li);
