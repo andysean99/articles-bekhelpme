@@ -17,7 +17,7 @@ export type DigestMeta = PostMeta & {
 };
 
 export const digests: DigestMeta[] = [
-  { title: "AI 樣品屋幾天就蓋好，交屋才是難的", date: "2026-12-17", slug: "fde-course-what-we-missed", excerpt: "AI 小幫手三天就做好，三個月後卻沒人在用。我們讀完 Anthropic 教派駐工程師的整套課，對照 183 個主題：蓋 AI 那一段我們不輸，漏掉的是交屋。附動工前該問的六個問題。", lang: "zh-Hant" },
+  { title: "AI 樣品屋幾天就蓋好，交屋才是難的", date: "2026-12-17", slug: "fde-course-what-we-missed", excerpt: "AI 小幫手三天就做好，三個月後卻沒人在用。我們讀完 Anthropic 教自家駐點工程師的整套課，對照 183 個主題：蓋 AI 那一段我們不輸，漏掉的是交屋。附動工前該問的六個問題。", lang: "zh-Hant" },
   { title: "AI 幫你讀完了，眉角卻不見了", date: "2026-12-17", slug: "the-line-ai-skips", excerpt: "AI 的摘要寫得越好，你越不會回頭去對。我們拿同一支影片實際跑了一遍：普通摘要記下 49 條，逐句讀記下 531 條；它漏了哪些話、會讀東西的人怎麼讀才不漏、多花了多少。", lang: "zh-Hant" },
   { title: "記憶很便宜，判斷很貴", date: "2026-08-30", slug: "company-brain", excerpt: "當全世界都在給 AI 裝記憶，誰在給公司裝判斷？企業 AI 記憶層正在成為新的基礎類別，資本正瘋狂湧入。這篇從柏林發表會倒數四天的一個早上講起，帶你看懂這個類別的地圖、它共同的盲點，以及資訊層之後正在成形的判斷層。", lang: "zh-Hant" },
   { title: "Memory Is Cheap. Judgment Is Expensive.", date: "2026-08-30", slug: "company-brain-en", excerpt: "While the world races to give AI a memory, who's giving the company judgment? Enterprise AI memory is congealing into a new infrastructure category, and capital is pouring in.", lang: "en", translationOf: "company-brain" },
