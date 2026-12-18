@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { ENGAGE, ENGAGE_PAGES, isAdminEmail } from "./config";
+import { ENGAGE, ENGAGE_PAGES, ENGAGE_SOCIAL, isAdminEmail } from "./config";
 import { ready } from "./db";
 import { hashFor, hmac, safeEqual } from "./crypto";
 
@@ -83,6 +83,11 @@ export function pageOpenFor(slug: string, reader: Reader | null): boolean {
   if (!p) return false;
   if (p.mode === "live") return true;
   return Boolean(reader?.admin);
+}
+
+// 按讚、分享這位讀者看不看得到
+export function socialFor(reader: Reader | null): boolean {
+  return ENGAGE_SOCIAL === "all" || Boolean(reader?.admin);
 }
 
 export async function logEvent(

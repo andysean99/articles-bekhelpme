@@ -93,6 +93,14 @@ create table if not exists engage.comments (
 );
 create index if not exists comments_slug_idx on engage.comments (site, slug, created_at desc);
 
+-- 按讚：每位驗證過的讀者對每則留言最多一個讚
+create table if not exists engage.likes (
+  comment_id bigint not null references engage.comments(id),
+  reader_id bigint not null references engage.readers(id),
+  created_at timestamptz not null default now(),
+  primary key (comment_id, reader_id)
+);
+
 create table if not exists engage.files (
   site text not null,
   slug text not null,
@@ -155,6 +163,7 @@ alter table engage.download_tokens enable row level security;
 alter table engage.downloads enable row level security;
 alter table engage.pow_used enable row level security;
 alter table engage.events enable row level security;
+alter table engage.likes enable row level security;
 
 do $$
 begin

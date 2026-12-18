@@ -89,6 +89,7 @@
     mail_not_configured: "寄信功能還在設定中，請稍後再試。",
     not_configured: "留言功能還在設定中，請稍後再試。",
     not_open: "這篇的留言還沒開放。",
+    bad_request: "請求格式不對，請重新整理頁面再試。",
     forbidden: "請求被擋下，請重新整理頁面再試。"
   };
   function errText(j) { return MSG[j.error] || "出了點問題，請稍後再試。"; }
@@ -108,6 +109,13 @@
     ".engage .eg-list li{padding:12px 0;border-bottom:1px solid var(--ink-4,#e6ded4)}" +
     ".engage .eg-meta{font-size:13px;color:var(--ink-3,#8a8178)}.engage .eg-meta b{color:var(--ink-1,#2b2622);font-weight:600;margin-right:8px}" +
     ".engage .eg-body{white-space:pre-wrap;word-break:break-word;margin-top:2px}" +
+    ".engage .eg-acts{display:flex;gap:16px;align-items:center;margin-top:6px;font-size:13.5px}" +
+    ".engage .eg-acts button{margin:0;padding:2px 0;background:none;color:var(--ink-2,#6b625a);border-radius:0;font-size:13.5px}" +
+    ".engage .eg-acts button.on{color:var(--accent,#8a5a3b);font-weight:600}" +
+    ".engage .eg-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:14px;color:var(--ink-2,#6b625a)}" +
+    ".engage .eg-share a,.engage .eg-share button{display:inline-block;margin:0;padding:5px 12px;border:1px solid var(--ink-3,#cfc6bc);border-radius:999px;background:none;color:inherit;font-size:13.5px;text-decoration:none;cursor:pointer}" +
+    ".engage .eg-tip{font-size:12.5px;color:#2e6b3a}" +
+    ".engage .eg-list li.eg-hl{background:rgba(243,227,181,.45)}" +
     ".engage .eg-preview{display:inline-block;font-size:12px;background:#f3e3b5;color:#5c4a12;border-radius:4px;padding:1px 6px;margin-left:8px}";
 
   function el(tag, attrs, text) {
@@ -122,6 +130,22 @@
       return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     } catch (e) { return ""; }
   }
+
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (resolve, reject) {
+      var ta = el("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  function flash(target, text) {
+    var tip = el("span", { "class": "eg-tip" }, text);
+    target.parentNode.insertBefore(tip, target.nextSibling);
+    setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 2000);
+  }
+  function pageUrl() { return location.origin + location.pathname; }
 
   function mount(box) {
     var slug = box.getAttribute("data-engage-slug");
@@ -145,6 +169,22 @@
     wrap.appendChild(el("p", { "class": "eg-sub" }, st.hasFile
       ? "留言裡寫「" + st.keyword + "」，檔案就會寄到你驗證過的信箱。"
       : "驗證 Email 之後就可以留言。"));
+    if (st.social) {
+      var bar = el("div", { "class": "eg-share" });
+      bar.appendChild(document.createTextNode("分享這篇："));
+      var u = encodeURIComponent(pageUrl());
+      var line = el("a", { href: "https://social-plugins.line.me/lineit/share?url=" + u, target: "_blank", rel: "noopener" }, "LINE");
+      var fb = el("a", { href: "https://www.facebook.com/sharer/sharer.php?u=" + u, target: "_blank", rel: "noopener" }, "Facebook");
+      var cp = el("button", { type: "button" }, "複製連結");
+      line.onclick = function () { ga("share_line", slug); };
+      fb.onclick = function () { ga("share_facebook", slug); };
+      cp.onclick = function () {
+        copyText(pageUrl()).then(function () { ga("share_copy_link", slug); flash(cp, "已複製"); }, function () { flash(cp, "複製失敗"); });
+      };
+      bar.appendChild(line); bar.appendChild(fb); bar.appendChild(cp);
+      wrap.appendChild(bar);
+    }
+    var me = st.reader;
     var area = el("div");
     wrap.appendChild(area);
     var list = el("ul", { "class": "eg-list" });
@@ -162,6 +202,30 @@
       }
       li.appendChild(meta);
       li.appendChild(el("div", { "class": "eg-body" }, c.body));
+      li.id = "c" + c.id;
+      if (st.social) {
+        var acts = el("div", { "class": "eg-acts" });
+        var likes = c.likes || 0, liked = Boolean(c.liked);
+        var lk = el("button", { type: "button" });
+        function paint() { lk.textContent = "👍 讚" + (likes ? " " + likes : ""); lk.className = liked ? "on" : ""; lk.setAttribute("aria-pressed", liked ? "true" : "false"); }
+        paint();
+        lk.onclick = function () {
+          if (!me) { showEmail("按讚前請先驗證 Email，每人每則留言一個讚。"); area.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+          lk.disabled = true;
+          api("like", { commentId: c.id, like: !liked }).then(function (j) {
+            lk.disabled = false;
+            if (!j.ok) { if (j.error === "not_verified") { me = null; return showEmail("按讚前請先驗證 Email，每人每則留言一個讚。"); } return flash(lk, errText(j)); }
+            if (j.liked && !liked) ga("comment_liked", slug);
+            likes = j.likes; liked = j.liked; paint();
+          }).catch(function () { lk.disabled = false; flash(lk, "網路有問題"); });
+        };
+        var sh = el("button", { type: "button" }, "分享");
+        sh.onclick = function () {
+          copyText(pageUrl() + "#c" + c.id).then(function () { ga("share_comment_link", slug); flash(sh, "這則留言的連結已複製"); }, function () { flash(sh, "複製失敗"); });
+        };
+        acts.appendChild(lk); acts.appendChild(sh);
+        li.appendChild(acts);
+      }
       if (top && list.firstChild) list.insertBefore(li, list.firstChild); else list.appendChild(li);
     }
     (st.comments || []).forEach(function (c) { addComment(c, false); });
@@ -169,6 +233,7 @@
     function msg(target, text, kind) { target.textContent = text || ""; target.className = "eg-msg " + (kind || ""); }
 
     function showComment(nickname) {
+      me = me || { nickname: nickname };
       area.textContent = "";
       area.appendChild(el("p", { "class": "eg-meta" }, "你會以「" + nickname + "」的名字留言。"));
       var ta = el("textarea", { maxlength: "500", placeholder: st.hasFile ? "例如：" + st.keyword + "，謝謝！" : "寫下你的想法" });
@@ -218,8 +283,9 @@
       back.onclick = function () { showEmail(); };
     }
 
-    function showEmail() {
+    function showEmail(note) {
       area.textContent = "";
+      if (typeof note === "string") area.appendChild(el("p", { "class": "eg-msg err" }, note));
       area.appendChild(el("label", { "for": "eg-nick-" + slug }, "暱稱（會公開顯示）"));
       var nick = el("input", { type: "text", id: "eg-nick-" + slug, maxlength: "30", autocomplete: "nickname" });
       area.appendChild(nick);
@@ -260,6 +326,11 @@
     }
 
     if (st.reader) showComment(st.reader.nickname); else showEmail();
+    var m0 = /^#c(\d+)$/.exec(location.hash || "");
+    if (m0) {
+      var target = document.getElementById("c" + m0[1]);
+      if (target) { target.classList.add("eg-hl"); target.scrollIntoView({ block: "center" }); }
+    }
   }
 
   function init() {

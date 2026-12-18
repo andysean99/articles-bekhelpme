@@ -14,6 +14,13 @@ export const ENGAGE_PAGES: Record<string, { mode: EngageMode; title: string }> =
   "why-ai-cheaper-the-gap-widens": { mode: "preview", title: "測試頁" },
 };
 
+// 按讚與分享：
+//   "admin"：只有管理員看得到（先給 Bek 看過）
+//   "all"  ：所有讀者都看得到
+export let ENGAGE_SOCIAL: "admin" | "all" = "admin";
+// 只給本機測試：ENGAGE_TEST_SOCIAL=all 時當成已對所有讀者開放。Vercel 上永遠不生效。
+if (!process.env.VERCEL && process.env.ENGAGE_TEST_SOCIAL === "all") ENGAGE_SOCIAL = "all";
+
 // 只給本機測試：把指定文章當成已開放。Vercel 上永遠不生效。
 if (!process.env.VERCEL && process.env.ENGAGE_TEST_LIVE_SLUGS) {
   for (const slug of process.env.ENGAGE_TEST_LIVE_SLUGS.split(",")) {
@@ -46,6 +53,8 @@ export const ENGAGE = {
     verifyPerIpHour: 30,
     commentPerReader10m: 5,
     commentPerIpHour: 20,
+    likePerReader10m: 60,
+    likePerIpHour: 200,
   },
 } as const;
 
