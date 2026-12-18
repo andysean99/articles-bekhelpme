@@ -17,8 +17,9 @@ export const ENGAGE_PAGES: Record<string, { mode: EngageMode; title: string }> =
 // 按讚與分享：
 //   "admin"：只有管理員看得到（先給 Bek 看過）
 //   "all"  ：所有讀者都看得到
-export let ENGAGE_SOCIAL: "admin" | "all" = "admin";
-// 只給本機測試：ENGAGE_TEST_SOCIAL=all 時當成已對所有讀者開放。Vercel 上永遠不生效。
+export let ENGAGE_SOCIAL: "admin" | "all" = "all";
+// 只給本機測試：ENGAGE_TEST_SOCIAL=admin／all 可蓋過上面的設定。Vercel 上永遠不生效。
+if (!process.env.VERCEL && process.env.ENGAGE_TEST_SOCIAL === "admin") ENGAGE_SOCIAL = "admin";
 if (!process.env.VERCEL && process.env.ENGAGE_TEST_SOCIAL === "all") ENGAGE_SOCIAL = "all";
 
 // 只給本機測試：把指定文章當成已開放。Vercel 上永遠不生效。
